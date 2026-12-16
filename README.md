@@ -67,6 +67,10 @@ curl -N -fsS http://127.0.0.1:8765/v1/chat/completions \
 
 Örgü-405M Base için mesajlar basit bir Türkçe soru-cevap formatına dönüştürülür. Model instruction tuning almadığı için yanıtlar konudan sapabilir veya tekrara girebilir. Bu sürüm yalnızca metin destekler. Tool calling ve Responses API kullanılamaz.
 
+![Unsloth Studio’da Örgü-405M Base ile “Yapay zekâ nedir?” sohbeti](assets/unsloth-chat.png)
+
+*Unsloth Studio’dan gerçek bir yanıtın baş kısmı. Görsel API bağlantısını gösterir. Base modelin yanıtları hatalı bilgi içerebilir.*
+
 ## Model ve eğitim
 
 | Parameter | Value |
