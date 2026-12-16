@@ -1,14 +1,17 @@
 """Serve Örgü-405M Base through vLLM on loopback by default. Run with python serve.py."""
 
+import codecs
+import json
 import os
 import secrets
 import time
 from contextlib import asynccontextmanager
+from typing import Literal
 from uuid import uuid4
 
 import uvicorn
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
 from vllm import AsyncEngineArgs, AsyncLLMEngine, SamplingParams
 from vllm.sampling_params import RequestOutputKind
@@ -59,18 +62,6 @@ async def authenticate(request: Request, call_next):
     return await call_next(request)
 
 
-class Completion(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    prompt: str = Field(max_length=65536)
-    model: str = MODEL
-    max_tokens: int = Field(default=48, ge=1, le=2047)
-    temperature: float = Field(default=0.7, ge=0, le=2)
-    top_p: float = Field(default=1.0, gt=0, le=1)
-    top_k: int = Field(default=40, ge=1, le=88000)
-    seed: int = Field(default=73, ge=0, le=2147483647)
-    stream: bool = False
-
-
 @app.get("/health")
 async def health():
     await app.state.engine.check_health()
@@ -87,53 +78,215 @@ async def models():
     }
 
 
-@app.post("/v1/completions")
-async def complete(request: Completion):
+class Options(BaseModel):
+    model: str = MODEL
+    max_tokens: int | None = Field(default=None, ge=1)
+    max_completion_tokens: int | None = Field(default=None, ge=1)
+    temperature: float | None = Field(default=0.7, ge=0, le=2)
+    top_p: float | None = Field(default=1.0, gt=0, le=1)
+    top_k: int | None = Field(default=40, ge=-1, le=88000)
+    seed: int | None = Field(default=73, ge=0, le=2147483647)
+    frequency_penalty: float | None = Field(default=0, ge=-2, le=2)
+    presence_penalty: float | None = Field(default=0, ge=-2, le=2)
+    repetition_penalty: float | None = Field(default=None, gt=0)
+    stream: bool = False
+    stream_options: dict | None = None
+    stop: str | list[str] | None = None
+    n: Literal[1] = 1
+
+
+class Completion(Options):
+    model_config = ConfigDict(extra="forbid")
+    prompt: str = Field(max_length=65536)
+
+
+class TextPart(BaseModel):
+    type: Literal["text"]
+    text: str
+
+
+class Message(BaseModel):
+    role: Literal["system", "developer", "assistant", "user"]
+    content: str | list[TextPart]
+
+
+class Chat(Options):
+    messages: list[Message] = Field(min_length=1)
+    tools: list | None = None
+
+
+def format_chat(messages):
+    # Base model has no trained chat template. Represent prior turns as a Turkish dialogue.
+    labels = {
+        "user": "Soru",
+        "assistant": "Cevap",
+        "system": "Sistem",
+        "developer": "Sistem",
+    }
+    lines = []
+    for m in messages:
+        content = (
+            m.content
+            if isinstance(m.content, str)
+            else "".join(part.text for part in m.content)
+        )
+        lines.append(f"{labels[m.role]}: {content}")
+    return "\n".join(lines) + "\nCevap:"
+
+
+def event(data):
+    return (
+        "data: " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n\n"
+    )
+
+
+def split_stop(text, stops, finished):
+    ends = [text.index(s) for s in stops if s in text]
+    if ends:
+        return text[: min(ends)], "", True
+    if not finished:
+        # A stop sequence can cross token boundaries.
+        keep = max(
+            (
+                k
+                for s in stops
+                for k in range(1, min(len(text) + 1, len(s)))
+                if text.endswith(s[:k])
+            ),
+            default=0,
+        )
+        if keep:
+            return text[:-keep], text[-keep:], False
+    return text, "", False
+
+
+async def respond(request, prompt, chat):
     if request.model != MODEL:
         raise HTTPException(404, "Unknown model")
-    if request.stream:
-        raise HTTPException(400, "Streaming is not supported")
+    if len(prompt) > 65536:
+        raise HTTPException(400, "Prompt too long")
     tok = app.state.tok
-    ids = [tok.bos, *tok.encode(request.prompt)]
-    if len(ids) + request.max_tokens > CONTEXT:
+    ids = [tok.bos, *tok.encode(prompt)]
+    limit = request.max_completion_tokens or request.max_tokens or (256 if chat else 48)
+    if chat:
+        limit = min(limit, CONTEXT - len(ids))
+    if limit < 1 or len(ids) + limit > CONTEXT:
         raise HTTPException(400, "BOS + prompt + max_tokens must fit in 2048 tokens")
+    stops = (
+        [request.stop] if isinstance(request.stop, str) else list(request.stop or [])
+    )
+    if len(stops) > 16 or any(not 0 < len(s) <= 128 for s in stops):
+        raise HTTPException(400, "Invalid stop sequence")
+    if chat:
+        stops.extend(["\nSoru:", "\nSistem:", "\nCevap:"])
     params = SamplingParams(
-        max_tokens=request.max_tokens,
-        temperature=request.temperature,
-        top_p=request.top_p,
-        top_k=request.top_k,
+        max_tokens=limit,
+        temperature=request.temperature if request.temperature is not None else 0.7,
+        top_p=request.top_p or 1.0,
+        top_k=request.top_k or -1,
         seed=request.seed,
+        frequency_penalty=request.frequency_penalty or 0.0,
+        presence_penalty=request.presence_penalty or 0.0,
+        repetition_penalty=request.repetition_penalty or (1.08 if chat else 1.0),
         stop_token_ids=[tok.eos],
         logit_bias={tok.pad: -100.0, tok.bos: -100.0},
         detokenize=False,
-        output_kind=RequestOutputKind.FINAL_ONLY,
+        output_kind=RequestOutputKind.DELTA,
     )
-    rid = "cmpl-" + uuid4().hex
-    async for result in app.state.engine.generate(
-        {"prompt_token_ids": ids}, params, rid
-    ):
-        output = result.outputs[0]
-        tokens = output.token_ids
-        return {
-            "id": rid,
-            "object": "text_completion",
-            "created": int(time.time()),
-            "model": MODEL,
-            "choices": [
-                {
-                    "index": 0,
-                    "text": tok.decode([i for i in tokens if i < tok.bos]),
-                    "finish_reason": output.finish_reason,
-                    "logprobs": None,
-                }
-            ],
-            "usage": {
-                "prompt_tokens": len(ids),
-                "completion_tokens": len(tokens),
-                "total_tokens": len(ids) + len(tokens),
+    rid = ("chatcmpl-" if chat else "cmpl-") + uuid4().hex
+    obj = (
+        "text_completion"
+        if not chat
+        else ("chat.completion.chunk" if request.stream else "chat.completion")
+    )
+    meta = {"id": rid, "object": obj, "created": int(time.time()), "model": MODEL}
+    usage = {
+        "prompt_tokens": len(ids),
+        "completion_tokens": 0,
+        "total_tokens": len(ids),
+    }
+
+    async def generate():
+        decoder = codecs.getincrementaldecoder("utf-8")(errors="replace")
+        pending = ""
+        engine = app.state.engine
+        generation = engine.generate({"prompt_token_ids": ids}, params, rid)
+        try:
+            async for result in generation:
+                if not result.outputs:
+                    continue
+                output = result.outputs[0]
+                tokens = output.token_ids
+                usage["completion_tokens"] += len(tokens)
+                usage["total_tokens"] += len(tokens)
+                raw = b"".join(tok.tokens[i] for i in tokens if i < tok.bos)
+                pending += decoder.decode(raw, final=result.finished)
+                text, pending, stop = split_stop(pending, stops, result.finished)
+                if text:
+                    yield text, None
+                if result.finished or stop:
+                    yield "", "stop" if stop else (output.finish_reason or "stop")
+                    return
+            raise RuntimeError("Incomplete generation")
+        finally:
+            await generation.aclose()
+
+    def chunk(delta, reason=None):
+        field = "delta" if chat else "text"
+        return event(
+            {
+                **meta,
+                "choices": [
+                    {
+                        "index": 0,
+                        field: delta,
+                        "logprobs": None,
+                        "finish_reason": reason,
+                    }
+                ],
+            }
+        )
+
+    async def stream():
+        if chat:
+            yield chunk({"role": "assistant", "content": ""})
+        async for text, reason in generate():
+            yield chunk(({"content": text} if text else {}) if chat else text, reason)
+        if (request.stream_options or {}).get("include_usage"):
+            yield event({**meta, "choices": [], "usage": usage})
+        yield "data: [DONE]\n\n"
+
+    if request.stream:
+        return StreamingResponse(
+            stream(),
+            media_type="text/event-stream",
+            headers={
+                "Cache-Control": "no-cache, no-transform",
+                "X-Accel-Buffering": "no",
             },
-        }
-    raise HTTPException(503, "Generation interrupted")
+        )
+    parts = []
+    async for text, reason in generate():
+        parts.append(text)
+    text = "".join(parts)
+    choice = {"index": 0, "logprobs": None, "finish_reason": reason}
+    if chat:
+        choice["message"] = {"role": "assistant", "content": text}
+    else:
+        choice["text"] = text
+    return {**meta, "choices": [choice], "usage": usage}
+
+
+@app.post("/v1/completions")
+async def complete(request: Completion):
+    return await respond(request, request.prompt, False)
+
+
+@app.post("/v1/chat/completions")
+async def chat_complete(request: Chat):
+    if request.tools:
+        raise HTTPException(400, "Tool calling is not supported")
+    return await respond(request, format_chat(request.messages), True)
 
 
 if __name__ == "__main__":

@@ -53,6 +53,20 @@ curl -fsS http://127.0.0.1:8765/v1/completions \
 
 Devam metni `choices[0].text` alanındadır. Tek bir prompt kullanın ve `BOS + prompt + max_tokens` toplamını 2048 tokenla sınırlayın.
 
+### Chat Completions ve SSE streaming
+
+Aynı vLLM servisine `messages` ile istek gönderebilirsiniz. Unsloth Studio’da API type olarak **OpenAI Chat Completions**, Base URL olarak aynı makinede `http://127.0.0.1:8765/v1` ve model olarak `aydinozturk/Orgu-405M-Base-v0.1` seçin.
+
+```sh
+curl -N -fsS http://127.0.0.1:8765/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"aydinozturk/Orgu-405M-Base-v0.1","messages":[{"role":"user","content":"Yağmur nasıl oluşur?"}],"max_tokens":64,"stream":true}'
+```
+
+`stream=true` ile metin `choices[0].delta.content` parçaları halinde gelir ve SSE akışı `[DONE]` ile biter. `stream=false` ile yanıt `choices[0].message.content` alanındadır. `/v1/completions` da streaming destekler.
+
+Örgü-405M Base için mesajlar basit bir Türkçe soru-cevap formatına dönüştürülür. Model instruction tuning almadığı için yanıtlar konudan sapabilir veya tekrara girebilir. Bu sürüm yalnızca metin destekler. Tool calling ve Responses API kullanılamaz.
+
 ## Model ve eğitim
 
 | Parameter | Value |
