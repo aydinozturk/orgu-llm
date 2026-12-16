@@ -26,7 +26,7 @@ def main():
     seq = [t.bos, *t.encode(args.prompt)]
     if not 1 <= args.tokens <= 2048 - len(seq) or args.temperature < 0:
         parser.error(
-            "Girdi ve üretim en fazla 2048 token olmalı. Sıcaklık negatif olamaz."
+            "Toplam uzunluk 2048 tokenı aşamaz. --tokens en az 1, --temperature en az 0 olmalı."
         )
     device = "cuda" if torch.cuda.is_available() else "cpu"
     dtype = (

@@ -1,6 +1,6 @@
 # Örgü-405M Base Türkçe testleri
 
-1.580.466.176 hedef token işleyen 12.058. adım kaydı kullanıldı. Ağırlıklar sabit kaldı.
+Testlerde 1.580.466.176 tokenla eğitilen `step=12058` checkpoint’ini kullandık. Ağırlıklar sabit kaldı.
 
 ## Metin tahmini
 
@@ -238,7 +238,7 @@ Aynı 24 girdide her adımda en yüksek olasılıklı token seçildi. İlk şehi
 
 ## Serbest metin örnekleri
 
-Her girdi için tohum 73, sıcaklık 0,7, en olası 40 token, en fazla 60 yeni token. Kesik sonlar uzunluk sınırından kaynaklanabilir. Aşağıdaki örnekler modelin ham çıktılarıdır ve yanlış bilgi içerir.
+Her prompt için `seed=73`, `temperature=0.7`, `top_k=40` ve `max_new_tokens=60` kullandık. Bazı cümleler token sınırında yarım kalabilir. Aşağıdaki örnekler modelin ham çıktılarıdır ve yanlış bilgi içerir.
 
 ### Bir zamanlar küçük bir kasabada
 

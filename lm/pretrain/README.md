@@ -1,6 +1,23 @@
 # Örgü-405M Base
 
-Örgü-88K v2 ile sıfırdan Türkçe metin tamamlama deneyi. Model 405.387.520 parametre, 18 katman, 1.280 gizli boyut, 20 sorgu başı, 5 KV başı, 3.168 SwiGLU ara boyutu ve 2.048 token bağlam kullanır. Girdi ve çıktı ağırlıkları paylaşılır. Eğitimde talimat veya araç çağrısı örneklerine özel bir aşama yoktur.
+Örgü-405M, Örgü-88K v2 ile sıfırdan eğitilen bir Türkçe metin tamamlama modelidir. 405.387.520 parametreli bu sürümde instruction tuning veya tool calling eğitimi yapılmadı.
+
+| Parameter | Value |
+|---|---|
+| Parameters | 405,387,520 |
+| Architecture | `LlamaForCausalLM` · GQA · RoPE · RMSNorm · SwiGLU |
+| Tokenizer | Örgü-88K v2 |
+| `num_hidden_layers` | `18` |
+| `hidden_size` | `1280` |
+| `intermediate_size` | `3168` |
+| `num_attention_heads` | `20` |
+| `num_key_value_heads` | `5` |
+| `max_position_embeddings` | `2048` |
+| `vocab_size` | `88000` |
+| `tie_word_embeddings` | `true` |
+| `bos_token_id` | `87997` |
+| `eos_token_id` | `87998` |
+| `pad_token_id` | `87999` |
 
 ## Yerel kullanım
 
@@ -10,7 +27,7 @@ Ağırlıklar ve veriler Git dışında tutulur. Safetensors ve config.json dosy
 .venv/bin/python lm/pretrain/local.py "Türkiye'nin başkenti" --tokens 40
 ```
 
-Standart Llama mimarisini okuyabilen Transformers ile ağırlıkları yükleyebilirsiniz. Metin ve kimlik dönüşümleri için bu depodaki orgu.Orgu88V2 kullanılır. Başlangıç kimliği 87997, bitiş 87998 ve dolgu 87999'dur.
+Standart Llama mimarisini okuyabilen Transformers ile ağırlıkları yükleyebilirsiniz. Metin ve kimlik dönüşümleri için bu depodaki orgu.Orgu88V2 kullanılır. Özel token ID’leri yukarıdaki tabloda verilmiştir.
 
 ```sh
 uv run --no-project --python 3.12 --with torch==2.8.0 --with transformers==4.57.3 --with pyahocorasick==2.3.1 lm/pretrain/verify_hf.py
@@ -35,8 +52,23 @@ export GPU_BUDGET=100
 bash lm/pretrain/run.sh
 ```
 
-Pack işlemi her dosyadan bir metnin segmentasyonunu Python ile karşılaştırır ve toplam baytı kontrol eder. Gövdeyi oluşturan her metnin başına BOS ve sonuna EOS konur. Ardışık hedefler 2.048 tokenlık bloklara bölünür, tüm kaynaklar üzerinde blok sırası 73 tohumuyla karıştırılır. Son eksik grup kullanılmaz.
+## Pretraining
 
-Eğitim BF16, AdamW, 8 dizi ve 8 gradyan biriktirme adımıyla her güncellemede 131.072 hedef token işler. İlk 300 güncellemede öğrenme oranı 0,0004'e çıkar. Sürenin son %65'inde kosinüs eğrisiyle 0,00004'e iner. Duvar saatine göre planlandığı için hızın ve kesintilerin öğrenme oranına etkisi vardır. Doğrulama 128 sabit blok üzerinde token başına doğal logaritmik kayıptır.
+`pack.py` her dosyadan bir metni hem C++ hem Python tokenizer ile işler, token ID’lerini karşılaştırır ve toplam bayt sayısını kontrol eder. Her belge BOS ile başlar ve EOS ile biter. Eğitim kodu 2048 tokenlık blokları tüm kaynaklarda birlikte karıştırır (`seed=73`). Son eksik batch kullanılmaz.
 
-Eğitim süreci saat veya tahmini GPU bütçesi dolduğunda kayıt alıp çıkar. Kiralık sunucu açık kalır ve ayrıca ücretlenebilir. latest.pt ve previous.pt ağırlıklarla birlikte optimizer durumunu, step ve veri bilgilerini taşır. Aynı ayarlarla kesintiden devam etmek için run.sh komutunu yeniden çalıştırın. Süre sınırı sonrasında ek eğitim için yeni öğrenme oranı planı belirleyin. Sadece model.safetensors ile optimizer geri yüklenemez.
+| Parameter | Value |
+|---|---|
+| Optimizer | AdamW |
+| Precision | BF16 |
+| Micro batch size | 8 |
+| Gradient accumulation steps | 8 |
+| Tokens per optimizer step | 131,072 |
+| Warmup steps | 300 |
+| Peak learning rate | `4e-4` |
+| Final learning rate | `4e-5` |
+
+Warmup sonrasında learning rate sabit kalır. Planlanan sürenin son %65’inde cosine decay uygulanır. Bu aşama geçen süreye bağlı olduğu için kesintiler ve işlem hızı aynı step’teki learning rate değerini değiştirebilir. Validation loss, 128 sabit blokta nats/token cinsinden ölçülür.
+
+## Checkpoint ve resume
+
+Süre veya tahmini bütçe sınırında eğitim checkpoint kaydedip sonlanır. Kiralık sunucu açık kalır ve ücret işlemeye devam edebilir. `latest.pt` ve `previous.pt` dosyalarında model weights, optimizer state, step ve veri bilgileri bulunur. Süre dolmadan kesilen eğitimi aynı ayarlarla sürdürmek için `run.sh` komutunu tekrar çalıştırın. Süre dolduktan sonra ek eğitim için yeni bir learning rate schedule belirleyin. `model.safetensors` dosyası optimizer state içermez.
