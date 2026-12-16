@@ -1,0 +1,153 @@
+{
+  "meta": {
+    "tokens": "1580466176",
+    "step": "12058",
+    "format": "pt"
+  },
+  "results": [
+    {
+      "prompt": "Ülke: Türkiye. Başkent:",
+      "expected": "Ankara",
+      "generated": "Ankara\nÜlke: İzmir\nÜlke:",
+      "correct": true
+    },
+    {
+      "prompt": "Ülke: Fransa. Başkent:",
+      "expected": "Paris",
+      "generated": "Paris, Paris, Paris, Paris, Paris, Paris, Paris, Paris,",
+      "correct": true
+    },
+    {
+      "prompt": "Ülke: İtalya. Başkent:",
+      "expected": "Roma",
+      "generated": "Milano.\n\nBu kısa metin, İtalya’nın başkenti",
+      "correct": false
+    },
+    {
+      "prompt": "Ülke: Almanya. Başkent:",
+      "expected": "Berlin",
+      "generated": "Berlin. Berlin. Berlin. Berlin.",
+      "correct": true
+    },
+    {
+      "prompt": "Ülke: Japonya. Başkent:",
+      "expected": "Tokyo",
+      "generated": "Tokyo.\n\nJaponya, Japonya tarihinin en",
+      "correct": true
+    },
+    {
+      "prompt": "Ülke: İspanya. Başkent:",
+      "expected": "Madrid",
+      "generated": "Madrid.\n\nÜlke: İspanya. Madrid",
+      "correct": true
+    },
+    {
+      "prompt": "Ülke: Yunanistan. Başkent:",
+      "expected": "Atina",
+      "generated": "Yunanistan.\nÜlke: Yunanistan.",
+      "correct": false
+    },
+    {
+      "prompt": "Ülke: Portekiz. Başkent:",
+      "expected": "Lizbon",
+      "generated": "Portekiz.\nÜlke: Portekiz. Başkent",
+      "correct": false
+    },
+    {
+      "prompt": "Ülke: Avusturya. Başkent:",
+      "expected": "Viyana",
+      "generated": "Avusturya.\nÜlke: Avusturya.",
+      "correct": false
+    },
+    {
+      "prompt": "Ülke: Macaristan. Başkent:",
+      "expected": "Budapeşte",
+      "generated": "Macaristan.\nÜlke: Macaristan.",
+      "correct": false
+    },
+    {
+      "prompt": "Ülke: Rusya. Başkent:",
+      "expected": "Moskova",
+      "generated": "Moskova.\n\nRusya’nın başkenti Moskova.",
+      "correct": true
+    },
+    {
+      "prompt": "Ülke: İngiltere. Başkent:",
+      "expected": "Londra",
+      "generated": "Manchester, Manchester, Manchester, Manchester,",
+      "correct": false
+    },
+    {
+      "prompt": "Ülke: Çin. Başkent:",
+      "expected": "Pekin",
+      "generated": "Çin.\nÜlke: Çin.",
+      "correct": false
+    },
+    {
+      "prompt": "Ülke: Hindistan. Başkent:",
+      "expected": "Yeni Delhi",
+      "generated": "Delhi, Delhi, Delhi, Delhi,",
+      "correct": false
+    },
+    {
+      "prompt": "Ülke: Mısır. Başkent:",
+      "expected": "Kahire",
+      "generated": "Mısır.\nÜlke: Mısır.",
+      "correct": false
+    },
+    {
+      "prompt": "Ülke: İran. Başkent:",
+      "expected": "Tahran",
+      "generated": "Tahran, Tahran, Tahran, Tahran,",
+      "correct": true
+    },
+    {
+      "prompt": "Ülke: Azerbaycan. Başkent:",
+      "expected": "Bakü",
+      "generated": "Azerbaycan.\nÜlke: Azerbaycan.",
+      "correct": false
+    },
+    {
+      "prompt": "Ülke: Gürcistan. Başkent:",
+      "expected": "Tiflis",
+      "generated": "Gürcistan.\nÜlke: Gürcistan.",
+      "correct": false
+    },
+    {
+      "prompt": "Ülke: Norveç. Başkent:",
+      "expected": "Oslo",
+      "generated": "Norveç.\nÜlke: Norveç.",
+      "correct": false
+    },
+    {
+      "prompt": "Ülke: İsveç. Başkent:",
+      "expected": "Stockholm",
+      "generated": "İsveç.\nÜlke: İsveç.",
+      "correct": false
+    },
+    {
+      "prompt": "Ülke: Danimarka. Başkent:",
+      "expected": "Kopenhag",
+      "generated": "Danimarka.\nÜlke: Danimarka.",
+      "correct": false
+    },
+    {
+      "prompt": "Ülke: Finlandiya. Başkent:",
+      "expected": "Helsinki",
+      "generated": "Finlandiya\nÜlke: Finlandiya\nÜlke:",
+      "correct": false
+    },
+    {
+      "prompt": "Ülke: Belçika. Başkent:",
+      "expected": "Brüksel",
+      "generated": "Belçika.\n\nBu kısa metin, Belçika’nın",
+      "correct": false
+    },
+    {
+      "prompt": "Ülke: Polonya. Başkent:",
+      "expected": "Varşova",
+      "generated": "Polonya.\nÜlke: Polonya.",
+      "correct": false
+    }
+  ]
+}

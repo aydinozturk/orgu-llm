@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.env*
+data/
+deps/
+lm/cache/
+start
+*.pt
+*.bin
+*.safetensors
+*.log
+.DS_Store

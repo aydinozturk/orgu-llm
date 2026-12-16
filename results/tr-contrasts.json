@@ -1,0 +1,885 @@
+{
+  "meta": {
+    "tokens": "1580466176",
+    "step": "12058",
+    "format": "pt"
+  },
+  "results": {
+    "Kişi uyumu": [
+      {
+        "prompt": "Ben sabah erkenden",
+        "good": " uyandım.",
+        "bad": " uyandın.",
+        "advantage_bits": 14.967964172363281
+      },
+      {
+        "prompt": "Sen sabah erkenden",
+        "good": " uyandın.",
+        "bad": " uyandım.",
+        "advantage_bits": -2.1640396118164062
+      },
+      {
+        "prompt": "Ben dün öğleden sonra",
+        "good": " geldim.",
+        "bad": " geldin.",
+        "advantage_bits": 11.545623779296875
+      },
+      {
+        "prompt": "Sen dün öğleden sonra",
+        "good": " geldin.",
+        "bad": " geldim.",
+        "advantage_bits": 0.3123359680175781
+      },
+      {
+        "prompt": "Ben bütün gece",
+        "good": " çalıştım.",
+        "bad": " çalıştın.",
+        "advantage_bits": 11.50692367553711
+      },
+      {
+        "prompt": "Sen bütün gece",
+        "good": " çalıştın.",
+        "bad": " çalıştım.",
+        "advantage_bits": -0.5910491943359375
+      },
+      {
+        "prompt": "Ben sınavdan önce",
+        "good": " heyecanlandım.",
+        "bad": " heyecanlandın.",
+        "advantage_bits": 12.778667449951172
+      },
+      {
+        "prompt": "Sen sınavdan önce",
+        "good": " heyecanlandın.",
+        "bad": " heyecanlandım.",
+        "advantage_bits": 2.1651992797851562
+      },
+      {
+        "prompt": "Ben bu filmi daha önce",
+        "good": " izledim.",
+        "bad": " izledin.",
+        "advantage_bits": 13.360748291015625
+      },
+      {
+        "prompt": "Sen bu filmi daha önce",
+        "good": " izledin.",
+        "bad": " izledim.",
+        "advantage_bits": -2.9161033630371094
+      },
+      {
+        "prompt": "Ben eve yürüyerek",
+        "good": " döndüm.",
+        "bad": " döndün.",
+        "advantage_bits": 16.81155776977539
+      },
+      {
+        "prompt": "Sen eve yürüyerek",
+        "good": " döndün.",
+        "bad": " döndüm.",
+        "advantage_bits": -3.6055526733398438
+      },
+      {
+        "prompt": "Ben treni son anda",
+        "good": " yakaladım.",
+        "bad": " yakaladın.",
+        "advantage_bits": 8.724754333496094
+      },
+      {
+        "prompt": "Sen treni son anda",
+        "good": " yakaladın.",
+        "bad": " yakaladım.",
+        "advantage_bits": -4.073509216308594
+      },
+      {
+        "prompt": "Ben kapıyı dikkatle",
+        "good": " açtım.",
+        "bad": " açtın.",
+        "advantage_bits": 10.50357437133789
+      },
+      {
+        "prompt": "Sen kapıyı dikkatle",
+        "good": " açtın.",
+        "bad": " açtım.",
+        "advantage_bits": 1.9742584228515625
+      },
+      {
+        "prompt": "Ben bardağı yanlışlıkla",
+        "good": " kırdım.",
+        "bad": " kırdın.",
+        "advantage_bits": 10.098865509033203
+      },
+      {
+        "prompt": "Sen bardağı yanlışlıkla",
+        "good": " kırdın.",
+        "bad": " kırdım.",
+        "advantage_bits": -2.4345550537109375
+      },
+      {
+        "prompt": "Ben bu kitabı geçen yıl",
+        "good": " okudum.",
+        "bad": " okudun.",
+        "advantage_bits": 16.866500854492188
+      },
+      {
+        "prompt": "Sen bu kitabı geçen yıl",
+        "good": " okudun.",
+        "bad": " okudum.",
+        "advantage_bits": -6.729450225830078
+      },
+      {
+        "prompt": "Ben ilk defa uçağa",
+        "good": " bindim.",
+        "bad": " bindin.",
+        "advantage_bits": 9.287345886230469
+      },
+      {
+        "prompt": "Sen ilk defa uçağa",
+        "good": " bindin.",
+        "bad": " bindim.",
+        "advantage_bits": -0.2705078125
+      },
+      {
+        "prompt": "Ben bu sabah çok",
+        "good": " üşüdüm.",
+        "bad": " üşüdün.",
+        "advantage_bits": 16.834442138671875
+      },
+      {
+        "prompt": "Sen bu sabah çok",
+        "good": " üşüdün.",
+        "bad": " üşüdüm.",
+        "advantage_bits": 0.6264991760253906
+      }
+    ],
+    "Uzun mesafede kişi uyumu": [
+      {
+        "prompt": "Ben mahalledeki büyük şenliğin ardından, komşuların bahçede bir araya geldiği sırada, sonunda",
+        "good": " uyandım.",
+        "bad": " uyandın.",
+        "advantage_bits": 7.3938140869140625
+      },
+      {
+        "prompt": "Sen mahalledeki büyük şenliğin ardından, komşuların bahçede bir araya geldiği sırada, sonunda",
+        "good": " uyandın.",
+        "bad": " uyandım.",
+        "advantage_bits": -2.073883056640625
+      },
+      {
+        "prompt": "Ben mahalledeki büyük şenliğin ardından, komşuların bahçede bir araya geldiği sırada, sonunda",
+        "good": " geldim.",
+        "bad": " geldin.",
+        "advantage_bits": 5.20672607421875
+      },
+      {
+        "prompt": "Sen mahalledeki büyük şenliğin ardından, komşuların bahçede bir araya geldiği sırada, sonunda",
+        "good": " geldin.",
+        "bad": " geldim.",
+        "advantage_bits": -2.03515625
+      },
+      {
+        "prompt": "Ben mahalledeki büyük şenliğin ardından, komşuların bahçede bir araya geldiği sırada, sonunda",
+        "good": " çalıştım.",
+        "bad": " çalıştın.",
+        "advantage_bits": 5.939453125
+      },
+      {
+        "prompt": "Sen mahalledeki büyük şenliğin ardından, komşuların bahçede bir araya geldiği sırada, sonunda",
+        "good": " çalıştın.",
+        "bad": " çalıştım.",
+        "advantage_bits": -5.50933837890625
+      },
+      {
+        "prompt": "Ben mahalledeki büyük şenliğin ardından, komşuların bahçede bir araya geldiği sırada, sonunda",
+        "good": " heyecanlandım.",
+        "bad": " heyecanlandın.",
+        "advantage_bits": 8.646774291992188
+      },
+      {
+        "prompt": "Sen mahalledeki büyük şenliğin ardından, komşuların bahçede bir araya geldiği sırada, sonunda",
+        "good": " heyecanlandın.",
+        "bad": " heyecanlandım.",
+        "advantage_bits": -8.06268310546875
+      },
+      {
+        "prompt": "Ben mahalledeki büyük şenliğin ardından, komşuların bahçede bir araya geldiği sırada, sonunda",
+        "good": " izledim.",
+        "bad": " izledin.",
+        "advantage_bits": 10.777069091796875
+      },
+      {
+        "prompt": "Sen mahalledeki büyük şenliğin ardından, komşuların bahçede bir araya geldiği sırada, sonunda",
+        "good": " izledin.",
+        "bad": " izledim.",
+        "advantage_bits": -8.363265991210938
+      },
+      {
+        "prompt": "Ben mahalledeki büyük şenliğin ardından, komşuların bahçede bir araya geldiği sırada, sonunda",
+        "good": " döndüm.",
+        "bad": " döndün.",
+        "advantage_bits": 3.9517974853515625
+      },
+      {
+        "prompt": "Sen mahalledeki büyük şenliğin ardından, komşuların bahçede bir araya geldiği sırada, sonunda",
+        "good": " döndün.",
+        "bad": " döndüm.",
+        "advantage_bits": -1.740081787109375
+      },
+      {
+        "prompt": "Ben mahalledeki büyük şenliğin ardından, komşuların bahçede bir araya geldiği sırada, sonunda",
+        "good": " yakaladım.",
+        "bad": " yakaladın.",
+        "advantage_bits": 6.8014678955078125
+      },
+      {
+        "prompt": "Sen mahalledeki büyük şenliğin ardından, komşuların bahçede bir araya geldiği sırada, sonunda",
+        "good": " yakaladın.",
+        "bad": " yakaladım.",
+        "advantage_bits": -5.8405609130859375
+      },
+      {
+        "prompt": "Ben mahalledeki büyük şenliğin ardından, komşuların bahçede bir araya geldiği sırada, sonunda",
+        "good": " açtım.",
+        "bad": " açtın.",
+        "advantage_bits": 7.743621826171875
+      },
+      {
+        "prompt": "Sen mahalledeki büyük şenliğin ardından, komşuların bahçede bir araya geldiği sırada, sonunda",
+        "good": " açtın.",
+        "bad": " açtım.",
+        "advantage_bits": -5.4707489013671875
+      },
+      {
+        "prompt": "Ben mahalledeki büyük şenliğin ardından, komşuların bahçede bir araya geldiği sırada, sonunda",
+        "good": " kırdım.",
+        "bad": " kırdın.",
+        "advantage_bits": 8.160247802734375
+      },
+      {
+        "prompt": "Sen mahalledeki büyük şenliğin ardından, komşuların bahçede bir araya geldiği sırada, sonunda",
+        "good": " kırdın.",
+        "bad": " kırdım.",
+        "advantage_bits": -4.4407958984375
+      },
+      {
+        "prompt": "Ben mahalledeki büyük şenliğin ardından, komşuların bahçede bir araya geldiği sırada, sonunda",
+        "good": " okudum.",
+        "bad": " okudun.",
+        "advantage_bits": 13.5302734375
+      },
+      {
+        "prompt": "Sen mahalledeki büyük şenliğin ardından, komşuların bahçede bir araya geldiği sırada, sonunda",
+        "good": " okudun.",
+        "bad": " okudum.",
+        "advantage_bits": -5.33758544921875
+      },
+      {
+        "prompt": "Ben mahalledeki büyük şenliğin ardından, komşuların bahçede bir araya geldiği sırada, sonunda",
+        "good": " bindim.",
+        "bad": " bindin.",
+        "advantage_bits": 2.6148834228515625
+      },
+      {
+        "prompt": "Sen mahalledeki büyük şenliğin ardından, komşuların bahçede bir araya geldiği sırada, sonunda",
+        "good": " bindin.",
+        "bad": " bindim.",
+        "advantage_bits": -0.8340606689453125
+      },
+      {
+        "prompt": "Ben mahalledeki büyük şenliğin ardından, komşuların bahçede bir araya geldiği sırada, sonunda",
+        "good": " üşüdüm.",
+        "bad": " üşüdün.",
+        "advantage_bits": 5.078399658203125
+      },
+      {
+        "prompt": "Sen mahalledeki büyük şenliğin ardından, komşuların bahçede bir araya geldiği sırada, sonunda",
+        "good": " üşüdün.",
+        "bad": " üşüdüm.",
+        "advantage_bits": -3.593109130859375
+      }
+    ],
+    "İyelik": [
+      {
+        "prompt": "Bu benim",
+        "good": " kitabım.",
+        "bad": " kitabın.",
+        "advantage_bits": 8.28182601928711
+      },
+      {
+        "prompt": "Bu senin",
+        "good": " kitabın.",
+        "bad": " kitabım.",
+        "advantage_bits": 10.698944091796875
+      },
+      {
+        "prompt": "Bu benim",
+        "good": " evim.",
+        "bad": " evin.",
+        "advantage_bits": 10.945350646972656
+      },
+      {
+        "prompt": "Bu senin",
+        "good": " evin.",
+        "bad": " evim.",
+        "advantage_bits": 10.883220672607422
+      },
+      {
+        "prompt": "Bu benim",
+        "good": " kalemim.",
+        "bad": " kalemin.",
+        "advantage_bits": 10.594791412353516
+      },
+      {
+        "prompt": "Bu senin",
+        "good": " kalemin.",
+        "bad": " kalemim.",
+        "advantage_bits": 8.340579986572266
+      },
+      {
+        "prompt": "Bu benim",
+        "good": " arabam.",
+        "bad": " araban.",
+        "advantage_bits": 13.931018829345703
+      },
+      {
+        "prompt": "Bu senin",
+        "good": " araban.",
+        "bad": " arabam.",
+        "advantage_bits": 6.942966461181641
+      },
+      {
+        "prompt": "Bu benim",
+        "good": " çantam.",
+        "bad": " çantan.",
+        "advantage_bits": 10.54970932006836
+      },
+      {
+        "prompt": "Bu senin",
+        "good": " çantan.",
+        "bad": " çantam.",
+        "advantage_bits": 9.46768569946289
+      },
+      {
+        "prompt": "Bu benim",
+        "good": " kedim.",
+        "bad": " kedin.",
+        "advantage_bits": 11.947315216064453
+      },
+      {
+        "prompt": "Bu senin",
+        "good": " kedin.",
+        "bad": " kedim.",
+        "advantage_bits": 9.648021697998047
+      },
+      {
+        "prompt": "Bu benim",
+        "good": " kardeşim.",
+        "bad": " kardeşin.",
+        "advantage_bits": 11.361221313476562
+      },
+      {
+        "prompt": "Bu senin",
+        "good": " kardeşin.",
+        "bad": " kardeşim.",
+        "advantage_bits": 7.574146270751953
+      },
+      {
+        "prompt": "Bu benim",
+        "good": " bisikletim.",
+        "bad": " bisikletin.",
+        "advantage_bits": 11.541561126708984
+      },
+      {
+        "prompt": "Bu senin",
+        "good": " bisikletin.",
+        "bad": " bisikletim.",
+        "advantage_bits": 9.061927795410156
+      },
+      {
+        "prompt": "Bu benim",
+        "good": " telefonum.",
+        "bad": " telefonun.",
+        "advantage_bits": 10.459537506103516
+      },
+      {
+        "prompt": "Bu senin",
+        "good": " telefonun.",
+        "bad": " telefonum.",
+        "advantage_bits": 8.070072174072266
+      },
+      {
+        "prompt": "Bu benim",
+        "good": " sıram.",
+        "bad": " sıran.",
+        "advantage_bits": 0.991851806640625
+      },
+      {
+        "prompt": "Bu senin",
+        "good": " sıran.",
+        "bad": " sıram.",
+        "advantage_bits": 17.875892639160156
+      },
+      {
+        "prompt": "Bu benim",
+        "good": " öğretmenim.",
+        "bad": " öğretmenin.",
+        "advantage_bits": 11.902236938476562
+      },
+      {
+        "prompt": "Bu senin",
+        "good": " öğretmenin.",
+        "bad": " öğretmenim.",
+        "advantage_bits": 8.340579986572266
+      },
+      {
+        "prompt": "Bu benim",
+        "good": " masam.",
+        "bad": " masan.",
+        "advantage_bits": 9.152099609375
+      },
+      {
+        "prompt": "Bu senin",
+        "good": " masan.",
+        "bad": " masam.",
+        "advantage_bits": 10.41445541381836
+      }
+    ],
+    "Hâl eki": [
+      {
+        "prompt": "Sabah erkenden okula",
+        "good": " vardık.",
+        "bad": " ayrıldık.",
+        "advantage_bits": 9.070030212402344
+      },
+      {
+        "prompt": "Sabah erkenden okuldan",
+        "good": " ayrıldık.",
+        "bad": " vardık.",
+        "advantage_bits": 3.812213897705078
+      },
+      {
+        "prompt": "Sabah erkenden eve",
+        "good": " vardık.",
+        "bad": " ayrıldık.",
+        "advantage_bits": 8.255882263183594
+      },
+      {
+        "prompt": "Sabah erkenden evden",
+        "good": " ayrıldık.",
+        "bad": " vardık.",
+        "advantage_bits": 9.595401763916016
+      },
+      {
+        "prompt": "Sabah erkenden parka",
+        "good": " vardık.",
+        "bad": " ayrıldık.",
+        "advantage_bits": 7.849639892578125
+      },
+      {
+        "prompt": "Sabah erkenden parktan",
+        "good": " ayrıldık.",
+        "bad": " vardık.",
+        "advantage_bits": 5.9332427978515625
+      },
+      {
+        "prompt": "Sabah erkenden köye",
+        "good": " vardık.",
+        "bad": " ayrıldık.",
+        "advantage_bits": 5.734275817871094
+      },
+      {
+        "prompt": "Sabah erkenden köyden",
+        "good": " ayrıldık.",
+        "bad": " vardık.",
+        "advantage_bits": 8.708271026611328
+      },
+      {
+        "prompt": "Sabah erkenden ofise",
+        "good": " vardık.",
+        "bad": " ayrıldık.",
+        "advantage_bits": 5.072883605957031
+      },
+      {
+        "prompt": "Sabah erkenden ofisten",
+        "good": " ayrıldık.",
+        "bad": " vardık.",
+        "advantage_bits": 8.21761703491211
+      },
+      {
+        "prompt": "Sabah erkenden hastaneye",
+        "good": " vardık.",
+        "bad": " ayrıldık.",
+        "advantage_bits": 10.093032836914062
+      },
+      {
+        "prompt": "Sabah erkenden hastaneden",
+        "good": " ayrıldık.",
+        "bad": " vardık.",
+        "advantage_bits": 6.820556640625
+      },
+      {
+        "prompt": "Sabah erkenden sahile",
+        "good": " vardık.",
+        "bad": " ayrıldık.",
+        "advantage_bits": 7.985530853271484
+      },
+      {
+        "prompt": "Sabah erkenden sahilden",
+        "good": " ayrıldık.",
+        "bad": " vardık.",
+        "advantage_bits": 8.291515350341797
+      },
+      {
+        "prompt": "Sabah erkenden bahçeye",
+        "good": " vardık.",
+        "bad": " ayrıldık.",
+        "advantage_bits": 4.695640563964844
+      },
+      {
+        "prompt": "Sabah erkenden bahçeden",
+        "good": " ayrıldık.",
+        "bad": " vardık.",
+        "advantage_bits": 8.787311553955078
+      },
+      {
+        "prompt": "Sabah erkenden markete",
+        "good": " vardık.",
+        "bad": " ayrıldık.",
+        "advantage_bits": 11.273635864257812
+      },
+      {
+        "prompt": "Sabah erkenden marketten",
+        "good": " ayrıldık.",
+        "bad": " vardık.",
+        "advantage_bits": 0.8044929504394531
+      },
+      {
+        "prompt": "Sabah erkenden şehre",
+        "good": " vardık.",
+        "bad": " ayrıldık.",
+        "advantage_bits": 7.643585205078125
+      },
+      {
+        "prompt": "Sabah erkenden şehirden",
+        "good": " ayrıldık.",
+        "bad": " vardık.",
+        "advantage_bits": 7.85772705078125
+      },
+      {
+        "prompt": "Sabah erkenden odaya",
+        "good": " vardık.",
+        "bad": " ayrıldık.",
+        "advantage_bits": 2.9000892639160156
+      },
+      {
+        "prompt": "Sabah erkenden odadan",
+        "good": " ayrıldık.",
+        "bad": " vardık.",
+        "advantage_bits": 9.305500030517578
+      },
+      {
+        "prompt": "Sabah erkenden kütüphaneye",
+        "good": " vardık.",
+        "bad": " ayrıldık.",
+        "advantage_bits": 4.706150054931641
+      },
+      {
+        "prompt": "Sabah erkenden kütüphaneden",
+        "good": " ayrıldık.",
+        "bad": " vardık.",
+        "advantage_bits": 10.759197235107422
+      }
+    ],
+    "Bağlamda renk takibi": [
+      {
+        "prompt": "Ece'nin kalemi kırmızı, Can'ın kalemi mavi renkteydi. Ece'nin kaleminin rengi",
+        "good": " kırmızı.",
+        "bad": " mavi.",
+        "advantage_bits": 0.29174041748046875
+      },
+      {
+        "prompt": "Ece'nin kalemi mavi, Can'ın kalemi kırmızı renkteydi. Ece'nin kaleminin rengi",
+        "good": " mavi.",
+        "bad": " kırmızı.",
+        "advantage_bits": 1.1875
+      },
+      {
+        "prompt": "Ece'nin kalemi siyah, Can'ın kalemi beyaz renkteydi. Ece'nin kaleminin rengi",
+        "good": " siyah.",
+        "bad": " beyaz.",
+        "advantage_bits": -0.33208465576171875
+      },
+      {
+        "prompt": "Ece'nin kalemi beyaz, Can'ın kalemi siyah renkteydi. Ece'nin kaleminin rengi",
+        "good": " beyaz.",
+        "bad": " siyah.",
+        "advantage_bits": -0.05916595458984375
+      },
+      {
+        "prompt": "Ece'nin kalemi yeşil, Can'ın kalemi sarı renkteydi. Ece'nin kaleminin rengi",
+        "good": " yeşil.",
+        "bad": " sarı.",
+        "advantage_bits": -0.5502395629882812
+      },
+      {
+        "prompt": "Ece'nin kalemi sarı, Can'ın kalemi yeşil renkteydi. Ece'nin kaleminin rengi",
+        "good": " sarı.",
+        "bad": " yeşil.",
+        "advantage_bits": 0.5576019287109375
+      },
+      {
+        "prompt": "Ece'nin kalemi mor, Can'ın kalemi turuncu renkteydi. Ece'nin kaleminin rengi",
+        "good": " mor.",
+        "bad": " turuncu.",
+        "advantage_bits": 0.850433349609375
+      },
+      {
+        "prompt": "Ece'nin kalemi turuncu, Can'ın kalemi mor renkteydi. Ece'nin kaleminin rengi",
+        "good": " turuncu.",
+        "bad": " mor.",
+        "advantage_bits": 1.232452392578125
+      },
+      {
+        "prompt": "Ece'nin kalemi pembe, Can'ın kalemi gri renkteydi. Ece'nin kaleminin rengi",
+        "good": " pembe.",
+        "bad": " gri.",
+        "advantage_bits": 0.9310302734375
+      },
+      {
+        "prompt": "Ece'nin kalemi gri, Can'ın kalemi pembe renkteydi. Ece'nin kaleminin rengi",
+        "good": " gri.",
+        "bad": " pembe.",
+        "advantage_bits": -0.6386184692382812
+      },
+      {
+        "prompt": "Ece'nin kalemi lacivert, Can'ın kalemi bordo renkteydi. Ece'nin kaleminin rengi",
+        "good": " lacivert.",
+        "bad": " bordo.",
+        "advantage_bits": 2.0790786743164062
+      },
+      {
+        "prompt": "Ece'nin kalemi bordo, Can'ın kalemi lacivert renkteydi. Ece'nin kaleminin rengi",
+        "good": " bordo.",
+        "bad": " lacivert.",
+        "advantage_bits": -3.4937973022460938
+      },
+      {
+        "prompt": "Ece'nin kalemi sarı, Can'ın kalemi mor renkteydi. Ece'nin kaleminin rengi",
+        "good": " sarı.",
+        "bad": " mor.",
+        "advantage_bits": -0.9616851806640625
+      },
+      {
+        "prompt": "Ece'nin kalemi mor, Can'ın kalemi sarı renkteydi. Ece'nin kaleminin rengi",
+        "good": " mor.",
+        "bad": " sarı.",
+        "advantage_bits": 1.6507186889648438
+      },
+      {
+        "prompt": "Ece'nin kalemi mavi, Can'ın kalemi yeşil renkteydi. Ece'nin kaleminin rengi",
+        "good": " mavi.",
+        "bad": " yeşil.",
+        "advantage_bits": 0.7566070556640625
+      },
+      {
+        "prompt": "Ece'nin kalemi yeşil, Can'ın kalemi mavi renkteydi. Ece'nin kaleminin rengi",
+        "good": " yeşil.",
+        "bad": " mavi.",
+        "advantage_bits": -0.3252410888671875
+      },
+      {
+        "prompt": "Ece'nin kalemi beyaz, Can'ın kalemi kırmızı renkteydi. Ece'nin kaleminin rengi",
+        "good": " beyaz.",
+        "bad": " kırmızı.",
+        "advantage_bits": -2.2372817993164062
+      },
+      {
+        "prompt": "Ece'nin kalemi kırmızı, Can'ın kalemi beyaz renkteydi. Ece'nin kaleminin rengi",
+        "good": " kırmızı.",
+        "bad": " beyaz.",
+        "advantage_bits": 2.69036865234375
+      },
+      {
+        "prompt": "Ece'nin kalemi turuncu, Can'ın kalemi siyah renkteydi. Ece'nin kaleminin rengi",
+        "good": " turuncu.",
+        "bad": " siyah.",
+        "advantage_bits": 4.582893371582031
+      },
+      {
+        "prompt": "Ece'nin kalemi siyah, Can'ın kalemi turuncu renkteydi. Ece'nin kaleminin rengi",
+        "good": " siyah.",
+        "bad": " turuncu.",
+        "advantage_bits": -3.8370895385742188
+      },
+      {
+        "prompt": "Ece'nin kalemi gri, Can'ın kalemi lacivert renkteydi. Ece'nin kaleminin rengi",
+        "good": " gri.",
+        "bad": " lacivert.",
+        "advantage_bits": 1.0657424926757812
+      },
+      {
+        "prompt": "Ece'nin kalemi lacivert, Can'ın kalemi gri renkteydi. Ece'nin kaleminin rengi",
+        "good": " lacivert.",
+        "bad": " gri.",
+        "advantage_bits": -1.6441116333007812
+      },
+      {
+        "prompt": "Ece'nin kalemi bordo, Can'ın kalemi pembe renkteydi. Ece'nin kaleminin rengi",
+        "good": " bordo.",
+        "bad": " pembe.",
+        "advantage_bits": -4.434883117675781
+      },
+      {
+        "prompt": "Ece'nin kalemi pembe, Can'ın kalemi bordo renkteydi. Ece'nin kaleminin rengi",
+        "good": " pembe.",
+        "bad": " bordo.",
+        "advantage_bits": 4.822914123535156
+      }
+    ],
+    "Başkent": [
+      {
+        "prompt": "Ülke: Türkiye. Başkent:",
+        "good": " Ankara.",
+        "bad": " Paris.",
+        "advantage_bits": 6.737457275390625
+      },
+      {
+        "prompt": "Ülke: Fransa. Başkent:",
+        "good": " Paris.",
+        "bad": " Ankara.",
+        "advantage_bits": 5.346412658691406
+      },
+      {
+        "prompt": "Ülke: İtalya. Başkent:",
+        "good": " Roma.",
+        "bad": " Berlin.",
+        "advantage_bits": 1.0296478271484375
+      },
+      {
+        "prompt": "Ülke: Almanya. Başkent:",
+        "good": " Berlin.",
+        "bad": " Roma.",
+        "advantage_bits": 6.927043914794922
+      },
+      {
+        "prompt": "Ülke: Japonya. Başkent:",
+        "good": " Tokyo.",
+        "bad": " Madrid.",
+        "advantage_bits": 8.4608154296875
+      },
+      {
+        "prompt": "Ülke: İspanya. Başkent:",
+        "good": " Madrid.",
+        "bad": " Tokyo.",
+        "advantage_bits": 5.475299835205078
+      },
+      {
+        "prompt": "Ülke: Yunanistan. Başkent:",
+        "good": " Atina.",
+        "bad": " Lizbon.",
+        "advantage_bits": 5.377891540527344
+      },
+      {
+        "prompt": "Ülke: Portekiz. Başkent:",
+        "good": " Lizbon.",
+        "bad": " Atina.",
+        "advantage_bits": 5.6359710693359375
+      },
+      {
+        "prompt": "Ülke: Avusturya. Başkent:",
+        "good": " Viyana.",
+        "bad": " Budapeşte.",
+        "advantage_bits": 4.793941497802734
+      },
+      {
+        "prompt": "Ülke: Macaristan. Başkent:",
+        "good": " Budapeşte.",
+        "bad": " Viyana.",
+        "advantage_bits": 2.4505233764648438
+      },
+      {
+        "prompt": "Ülke: Rusya. Başkent:",
+        "good": " Moskova.",
+        "bad": " Londra.",
+        "advantage_bits": 6.728557586669922
+      },
+      {
+        "prompt": "Ülke: İngiltere. Başkent:",
+        "good": " Londra.",
+        "bad": " Moskova.",
+        "advantage_bits": 4.917289733886719
+      },
+      {
+        "prompt": "Ülke: Çin. Başkent:",
+        "good": " Pekin.",
+        "bad": " Yeni Delhi.",
+        "advantage_bits": -5.9226837158203125
+      },
+      {
+        "prompt": "Ülke: Hindistan. Başkent:",
+        "good": " Yeni Delhi.",
+        "bad": " Pekin.",
+        "advantage_bits": 7.109199523925781
+      },
+      {
+        "prompt": "Ülke: Mısır. Başkent:",
+        "good": " Kahire.",
+        "bad": " Tahran.",
+        "advantage_bits": 3.799560546875
+      },
+      {
+        "prompt": "Ülke: İran. Başkent:",
+        "good": " Tahran.",
+        "bad": " Kahire.",
+        "advantage_bits": 4.390625
+      },
+      {
+        "prompt": "Ülke: Azerbaycan. Başkent:",
+        "good": " Bakü.",
+        "bad": " Tiflis.",
+        "advantage_bits": 3.0981521606445312
+      },
+      {
+        "prompt": "Ülke: Gürcistan. Başkent:",
+        "good": " Tiflis.",
+        "bad": " Bakü.",
+        "advantage_bits": 4.9149627685546875
+      },
+      {
+        "prompt": "Ülke: Norveç. Başkent:",
+        "good": " Oslo.",
+        "bad": " Stockholm.",
+        "advantage_bits": 2.1140823364257812
+      },
+      {
+        "prompt": "Ülke: İsveç. Başkent:",
+        "good": " Stockholm.",
+        "bad": " Oslo.",
+        "advantage_bits": 2.8860397338867188
+      },
+      {
+        "prompt": "Ülke: Danimarka. Başkent:",
+        "good": " Kopenhag.",
+        "bad": " Helsinki.",
+        "advantage_bits": 1.445587158203125
+      },
+      {
+        "prompt": "Ülke: Finlandiya. Başkent:",
+        "good": " Helsinki.",
+        "bad": " Kopenhag.",
+        "advantage_bits": 5.9859771728515625
+      },
+      {
+        "prompt": "Ülke: Belçika. Başkent:",
+        "good": " Brüksel.",
+        "bad": " Varşova.",
+        "advantage_bits": 5.924690246582031
+      },
+      {
+        "prompt": "Ülke: Polonya. Başkent:",
+        "good": " Varşova.",
+        "bad": " Brüksel.",
+        "advantage_bits": 1.89764404296875
+      }
+    ]
+  }
+}
