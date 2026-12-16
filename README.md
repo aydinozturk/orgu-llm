@@ -21,6 +21,38 @@ MLX ile aldığımız örnek çıktının ilk cümlesi aşağıda. Bu örnekte `
 
 > Bir zamanlar küçük bir kasabada yaşayan, mütevazı bir marangoz olan Ali Amca’nın hayatı, beklenmedik bir dönüşümle bambaşka bir yöne evrildi.
 
+## vLLM ile çalıştırma
+
+[orgu-llm](https://github.com/aydinozturk/orgu-llm) dizininde Linux ve Python 3.12 ile aşağıdaki seçeneklerden birini kullanın. Örgü-88K v2 özel bir tokenizer kullandığı için `serve.py` prompt’u token ID’lerine çevirir, vLLM ile üretim yapar ve sonucu metne dönüştürür.
+
+**CUDA**
+
+```sh
+uv venv --python 3.12 .venv-vllm
+uv pip install --python .venv-vllm/bin/python -r requirements-vllm.txt
+.venv-vllm/bin/python serve.py
+```
+
+**CPU (Linux x86_64, AVX2)**
+
+```sh
+uv venv --python 3.12 .venv-cpu
+uv pip install --python .venv-cpu/bin/python --torch-backend cpu \
+  --extra-index-url https://wheels.vllm.ai/0.17.1/cpu/ -r requirements-vllm-cpu.txt
+ORGU_DTYPE=float32 VLLM_CPU_KVCACHE_SPACE=1 OMP_NUM_THREADS=8 \
+  VLLM_CPU_OMP_THREADS_BIND=0-7 .venv-cpu/bin/python serve.py
+```
+
+Model ilk çalıştırmada Hugging Face’ten indirilir. CPU örneğindeki `0-7` aralığını kullanabildiğiniz CPU ID’lerine göre ayarlayın. Servis hazır olduğunda ikinci bir terminalden istek gönderin.
+
+```sh
+curl -fsS http://127.0.0.1:8765/v1/completions \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"aydinozturk/Orgu-405M-Base-v0.1","prompt":"Bir zamanlar küçük bir kasabada","max_tokens":48,"temperature":0.7}'
+```
+
+Devam metni `choices[0].text` alanındadır. Tek bir prompt kullanın ve `BOS + prompt + max_tokens` toplamını 2048 tokenla sınırlayın.
+
 ## Model ve eğitim
 
 | Parameter | Value |

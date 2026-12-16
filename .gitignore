@@ -11,3 +11,6 @@ start
 *.safetensors
 *.log
 .DS_Store
+
+.venv-vllm/
+.orgu-api-key
