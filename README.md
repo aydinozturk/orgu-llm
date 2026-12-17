@@ -21,6 +21,8 @@ MLX ile aldığımız örnek çıktının ilk cümlesi aşağıda. Bu örnekte `
 
 > Bir zamanlar küçük bir kasabada yaşayan, mütevazı bir marangoz olan Ali Amca’nın hayatı, beklenmedik bir dönüşümle bambaşka bir yöne evrildi.
 
+> **llama.cpp ile çalıştırma:** GGUF sürümü ve özel tokenizer'ı çalıştıran API [Orgu-405M-Base-v0.1-GGUF](https://huggingface.co/aydinozturk/Orgu-405M-Base-v0.1-GGUF) deposundadır.
+
 ## vLLM ile çalıştırma
 
 [orgu-llm](https://github.com/aydinozturk/orgu-llm) dizininde Linux ve Python 3.12 ile aşağıdaki seçeneklerden birini kullanın. Örgü-88K v2 özel bir tokenizer kullandığı için `serve.py` prompt’u token ID’lerine çevirir, vLLM ile üretim yapar ve sonucu metne dönüştürür.
