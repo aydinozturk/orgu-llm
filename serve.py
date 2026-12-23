@@ -1,4 +1,4 @@
-"""Serve Örgü-405M Base through vLLM on loopback by default. Run with python serve.py."""
+"""Serve an Örgü Base model (default Örgü-405M Base, ORGU_MODEL for another) through vLLM on loopback by default. Run with python serve.py."""
 
 import codecs
 import json
@@ -18,7 +18,7 @@ from vllm.sampling_params import RequestOutputKind
 
 from orgu import Orgu88V2
 
-MODEL = "aydinozturk/Orgu-405M-Base-v0.1"
+MODEL = os.environ.get("ORGU_MODEL", "aydinozturk/Orgu-405M-Base-v0.1")
 CONTEXT = 2048
 HOST = os.getenv("ORGU_HOST", "127.0.0.1")
 KEY = os.getenv("ORGU_API_KEY", "")
@@ -30,7 +30,7 @@ if HOST != "127.0.0.1" and len(KEY) < 32:
 async def lifespan(app):
     app.state.tok = Orgu88V2()
     args = AsyncEngineArgs(
-        model=os.environ.get("ORGU_MODEL", MODEL),
+        model=MODEL,
         skip_tokenizer_init=True,
         dtype=os.getenv("ORGU_DTYPE", "bfloat16"),
         max_model_len=CONTEXT,
