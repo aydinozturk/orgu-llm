@@ -16,11 +16,11 @@ vLLM sunucusunda `ORGU_MODEL=aydinozturk/Orgu-1B-Base-v0.1` ile kullanılır. vL
 
 | Ölçüm | Örgü-405M | Örgü-1B |
 |---|---:|---:|
-| Doğal Türkçe ortalama bit/bayt (5 alan, düşük daha iyi) | 1,5574 | 1,2965 |
+| Doğal Türkçe ortalama BPB (5 alan, düşük daha iyi) | 1,5574 | 1,2965 |
 | Uzun mesafede kişi uyumu (60 öğe) | 32/60 | 56/60 |
 | Renk takibi, ilk ve ikinci kişi (48'er öğe) | 33/48 · 21/48 | 23/48 · 23/48 |
 
-Ayrıntılı sonuçlar ve adım adım kayıplar [results/orgu-1b](results/orgu-1b) içinde. 1B eğitim kodu ve devam eğitimi notları [turkce-tokenizer/lm/pretrain](https://github.com/aydinozturk/turkce-tokenizer/tree/main/lm/pretrain) altındadır. Bu depodaki `lm/pretrain` 405M sürümünün kodudur.
+Ayrıntılı sonuçlar ve adım adım loss değerleri [results/orgu-1b](results/orgu-1b) içinde. 1B eğitim kodu ve devam eğitimi notları [turkce-tokenizer/lm/pretrain](https://github.com/aydinozturk/turkce-tokenizer/tree/main/lm/pretrain) altındadır. Bu depodaki `lm/pretrain` 405M sürümünün kodudur.
 
 ## Hızlı başlangıç
 
@@ -140,4 +140,4 @@ python lm/pretrain/test_tr.py samples
 python lm/pretrain/capitals.py
 ```
 
-Kayıp ölçümü ayrıca [ortak test önbelleğini](https://github.com/aydinozturk/turkce-tokenizer/blob/2a24186c759a4fa903a6b19a1b71d258f60b5561/lm/evaluate.py) gerektirir. Aynı `lm/cache/common.json` dosyası hazırsa `python lm/pretrain/test_tr.py corpus` çalıştırın. Test metinleri bu dağıtımda yer almıyor. [Eğitim ayarları ve veri hazırlama](lm/pretrain/README.md) ayrı belgelenmiştir.
+Loss ölçümü ayrıca [ortak test önbelleğini](https://github.com/aydinozturk/turkce-tokenizer/blob/2a24186c759a4fa903a6b19a1b71d258f60b5561/lm/evaluate.py) gerektirir. Aynı `lm/cache/common.json` dosyası hazırsa `python lm/pretrain/test_tr.py corpus` çalıştırın. Test metinleri bu dağıtımda yer almıyor. [Eğitim ayarları ve veri hazırlama](lm/pretrain/README.md) ayrı belgelenmiştir.
