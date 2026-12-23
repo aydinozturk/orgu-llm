@@ -4,6 +4,24 @@
 
 [Model ağırlıkları](https://huggingface.co/aydinozturk/Orgu-405M-Base-v0.1) · [Eğitim kodu](https://github.com/aydinozturk/orgu-llm/tree/main/lm/pretrain) · [Türkçe testleri](https://github.com/aydinozturk/orgu-llm/blob/main/results/Turkce-Test.md) · [Tokenizer araştırması](https://github.com/aydinozturk/turkce-tokenizer/tree/main/v2)
 
+## Yeni: Örgü-1B Base v0.1
+
+[Örgü-1B Base v0.1](https://huggingface.co/aydinozturk/Orgu-1B-Base-v0.1) aynı tokenizer ve mimariyle 1.082.083.328 parametreye büyütülmüş sürümdür. 8,70 milyar token işledi: önce ağırlıklı olarak BİLGEM kümeleriyle 6,70 milyar, ardından Cosmos, FineWeb2-HQ ve Mogan Türkçe web metinlerinin payı artırılarak 2,00 milyar token. Instruction tuning almadı.
+
+```sh
+python generate.py "Bir zamanlar küçük bir kasabada" --tokens 48 --model aydinozturk/Orgu-1B-Base-v0.1
+```
+
+vLLM sunucusunda `ORGU_MODEL=aydinozturk/Orgu-1B-Base-v0.1` ile kullanılır. vLLM kullanımı bu sürüm için ayrıca test edilmedi.
+
+| Ölçüm | Örgü-405M | Örgü-1B |
+|---|---:|---:|
+| Doğal Türkçe ortalama bit/bayt (5 alan, düşük daha iyi) | 1,5574 | 1,2965 |
+| Uzun mesafede kişi uyumu (60 öğe) | 32/60 | 56/60 |
+| Renk takibi, ilk ve ikinci kişi (48'er öğe) | 33/48 · 21/48 | 23/48 · 23/48 |
+
+Ayrıntılı sonuçlar ve adım adım kayıplar [results/orgu-1b](results/orgu-1b) içinde. 1B eğitim kodu ve devam eğitimi notları [turkce-tokenizer/lm/pretrain](https://github.com/aydinozturk/turkce-tokenizer/tree/main/lm/pretrain) altındadır. Bu depodaki `lm/pretrain` 405M sürümünün kodudur.
+
 ## Hızlı başlangıç
 
 Python 3.12 ile CPU veya CUDA üzerinde çalıştırın. İlk kullanımda model ağırlıkları Hugging Face üzerinden indirilir. Örgü-88K v2 için depodaki `orgu.py` ve `models/` birlikte kullanılır. Standart `AutoTokenizer` bu özel bölümleme yöntemini desteklemez.
